@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="zzz-story-order-js-1.0-SNAPSHOT">
+    <output-path>$PROJECT_DIR$/build/libs</output-path>
+    <root id="archive" name="zzz-story-order-js-1.0-SNAPSHOT.jar">
+      <element id="module-output" name="zzz-story-order.jsMain" />
+    </root>
+  </artifact>
+</component>
