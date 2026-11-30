@@ -9,7 +9,11 @@ repositories {
     mavenCentral()
 }
 
-dependencies {
+// Reads content/**/index.toml, validates it, and writes JSON + images into
+// build/generated/content-resources/content/ (task code lives in buildSrc/).
+val generateContent by tasks.registering(GenerateContent::class) {
+    contentDir.set(layout.projectDirectory.dir("content"))
+    outputDir.set(layout.buildDirectory.dir("generated/content-resources"))
 }
 
 kotlin {
@@ -20,6 +24,8 @@ kotlin {
     }
     sourceSets {
         jsMain {
+            // The generated "content/" folder is served next to index.html
+            resources.srcDir(generateContent)
             dependencies {
                 implementation("org.jetbrains.kotlinx:kotlinx-browser:0.5.0")
             }

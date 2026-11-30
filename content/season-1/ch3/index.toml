@@ -1,0 +1,15 @@
+title = "Placeholder: the third chapter"
+label = "Chapter 3"
+patch = "1.1"
+
+summary = """
+Placeholder summary for this chapter. Replace it with the real recap.
+"""
+
+[[events]]
+title = "First event"
+text = "Placeholder: say what happens, in one or two sentences."
+
+[[events]]
+title = "Second event"
+text = "Placeholder: another thing that happens in this chapter."

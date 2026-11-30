@@ -1,0 +1,4 @@
+number = 2
+title = "Season 2"
+cover = { src = "cover.webp", alt = "Cover art for season 2" }
+order = ["ch1", "ch2"]

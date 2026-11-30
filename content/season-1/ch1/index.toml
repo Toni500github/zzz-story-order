@@ -1,0 +1,22 @@
+# Chapter file. The folder name (ch1) is the chapter id and appears in the URL.
+# Keep plain keys (title, label, patch, summary) ABOVE the first [[events]] line:
+# in TOML, everything after a [[events]] header belongs to that event.
+title = "Placeholder: the first chapter"
+label = "Chapter 1"
+patch = "1.0"                              # optional, always a quoted string
+
+summary = """
+First paragraph of the chapter summary. Replace this with the real recap.
+
+Leave a blank line between paragraphs. Line breaks inside a paragraph are fine
+and get joined back into one paragraph.
+"""
+
+[[events]]
+title = "First event"
+text = "Placeholder: say what happens, in one or two sentences."
+image = { src = "img/event1.svg", alt = "Placeholder image for the first event" }
+
+[[events]]
+title = "Second event"
+text = "Events without an image are fine, the image key is optional."

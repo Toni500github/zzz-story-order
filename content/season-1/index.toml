@@ -1,0 +1,7 @@
+# Season file. The folder name (season-1) is the season id and appears in the URL.
+number = 1                                # used to sort seasons on the front page
+title = "Season 1"
+cover = { src = "cover.webp", alt = "Cover art for season 1" }
+
+# Story order of the chapter folders inside this season. Every folder must be listed once.
+order = ["ch1", "ch2", "ch3", "ch4"]

@@ -1,0 +1,21 @@
+name: Check content and build
+
+on:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Fails with a list of problems if any content/**/index.toml is invalid
+      - name: Build
+        run: ./gradlew jsBrowserDistribution

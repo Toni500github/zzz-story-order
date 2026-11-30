@@ -1,0 +1,14 @@
+title = "Placeholder: season 2 continues"
+label = "Chapter 2"
+
+summary = """
+Placeholder summary for this chapter. Replace it with the real recap.
+"""
+
+[[events]]
+title = "First event"
+text = "Placeholder: say what happens, in one or two sentences."
+
+[[events]]
+title = "Second event"
+text = "Placeholder: another thing that happens in this chapter."
