@@ -1,8 +1,5 @@
-# Chapter file. The folder name (ch1) is the chapter id and appears in the URL.
-# Keep plain keys (title, label, patch, summary) ABOVE the first [[events]] line:
-# in TOML, everything after a [[events]] header belongs to that event.
 title = "Placeholder: the first chapter"
-label = "Chapter 1"
+label = "Chapter 1 - Cat's Lost & Found (A & B)"
 patch = "1.0"                              # optional, always a quoted string
 
 summary = """

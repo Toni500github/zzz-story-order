@@ -86,7 +86,7 @@ private class Ctx(val root: File) {
     val problems = mutableListOf<String>()
 
     fun problem(file: File, msg: String) {
-        problems += "${file.relativeTo(root).invariantSeparatorsPath}: $msg"
+        problems.plusAssign("${file.relativeTo(root).invariantSeparatorsPath}: $msg")
     }
 }
 
@@ -132,10 +132,11 @@ private fun Ctx.str(
 ): String? {
     val v = try {
         t.getString(key)
-    } catch (e: RuntimeException) {
+    } catch (_: RuntimeException) {
         problem(file, "'$prefix$key' must be a string")
         return null
     }
+
     if (v == null) {
         if (required) problem(file, "missing required key '$prefix$key'")
         return null
@@ -144,6 +145,7 @@ private fun Ctx.str(
         problem(file, "'$prefix$key' must not be empty")
         return null
     }
+
     return v
 }
 
@@ -159,10 +161,11 @@ private fun Ctx.image(
 ): Map<String, Any?>? {
     val img = try {
         t.getTable(key)
-    } catch (e: RuntimeException) {
+    } catch (_: RuntimeException) {
         problem(file, "'$label' must look like { src = \"...\", alt = \"...\" }")
         return null
     }
+
     if (img == null) {
         if (required) problem(file, "missing required key '$label'")
         return null
@@ -185,6 +188,7 @@ private fun Ctx.image(
     if (target.length() > MAX_IMAGE_BYTES) {
         problem(file, "'$label.src': '$src' is ${target.length() / 1000} KB, the limit is ${MAX_IMAGE_BYTES / 1000} KB")
     }
+
     val clean = target.relativeTo(base).invariantSeparatorsPath
     return mapOf("src" to "$urlBase/$clean", "alt" to alt)
 }
@@ -213,16 +217,17 @@ private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {
     val events = mutableListOf<Map<String, Any?>>()
     val arr: TomlArray? = try {
         t.getArray("events")
-    } catch (e: RuntimeException) {
+    } catch (_: RuntimeException) {
         problem(file, "'events' must be written as [[events]] tables")
         null
     }
+
     if (arr != null) {
         for (i in 0 until arr.size()) {
             val where = "events[${i + 1}]"
             val ev = try {
                 arr.getTable(i)
-            } catch (e: RuntimeException) {
+            } catch (_: RuntimeException) {
                 problem(file, "$where must be an [[events]] table")
                 continue
             }
@@ -231,7 +236,7 @@ private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {
             val evText = str(ev, "text", file, prefix = "$where.")
             val evImage = image(ev, "image", file, dir, urlBase, required = false, label = "$where.image")
             if (evTitle != null && evText != null) {
-                events += buildMap<String, Any?> {
+                events += buildMap {
                     put("title", evTitle)
                     put("text", evText)
                     if (evImage != null) put("image", evImage)
@@ -241,7 +246,7 @@ private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {
     }
 
     if (problems.size > before || title == null || summary == null) return null
-    return buildMap<String, Any?> {
+    return buildMap {
         put("id", dir.name)
         put("title", title)
         if (label != null) put("label", label)
@@ -258,28 +263,32 @@ private fun Ctx.readSeason(dir: File): SeasonData? {
 
     onlyKeys(t, setOf("number", "title", "cover", "order"), file)
     var number: Long? = null
-    try {
-        number = t.getLong("number")
-        if (number == null) problem(file, "missing required key 'number'")
-    } catch (e: RuntimeException) {
-        problem(file, "'number' must be an integer")
-    }
     val title = str(t, "title", file)
     val cover = image(t, "cover", file, dir, "content/${dir.name}", required = true)
 
+    try {
+        number = t.getLong("number")
+        if (number == null)
+            problem(file, "missing required key 'number'")
+    } catch (_: RuntimeException) {
+        problem(file, "'number' must be an integer")
+    }
+
     val orderArr: TomlArray? = try {
         t.getArray("order")
-    } catch (e: RuntimeException) {
+    } catch (_: RuntimeException) {
         null
     }
+
     val order = mutableListOf<String>()
     if (orderArr == null) {
         problem(file, "'order' is required: a list of chapter folder names, e.g. order = [\"ch1\", \"ch2\"]")
-    } else {
+    }
+    else {
         for (i in 0 until orderArr.size()) {
             try {
                 order += orderArr.getString(i)
-            } catch (e: RuntimeException) {
+            } catch (_: RuntimeException) {
                 problem(file, "'order' must contain only strings")
             }
         }

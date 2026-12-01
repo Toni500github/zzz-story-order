@@ -72,7 +72,7 @@ private fun renderChapter(all: List<Season>, route: Route.ChapterPage) {
 }
 
 fun main() {
-    window.addEventListener("hashchange", { render() })
+    window.addEventListener("hashchange") { render() }
     render()
     fetchText(
         "content/manifest.json",
