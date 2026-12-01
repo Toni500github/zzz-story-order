@@ -40,7 +40,9 @@ abstract class GenerateContent : DefaultTask() {
                 ?.filter { it.isDirectory }
                 ?.sortedBy { it.name }
                 .orEmpty()
-        if (seasonDirs.isEmpty()) ctx.problems += "content/: no season folders found"
+        if (seasonDirs.isEmpty()) {
+            ctx.problems += "content/: no season folders found"
+        }
         val seasons =
             seasonDirs.mapNotNull { dir ->
                 ctx.checkName(dir)
@@ -147,7 +149,9 @@ private fun Ctx.str(
         }
 
     if (v == null) {
-        if (required) problem(file, "missing required key '$prefix$key'")
+        if (required) {
+            problem(file, "missing required key '$prefix$key'")
+        }
         return null
     }
     if (v.isBlank()) {
@@ -183,7 +187,9 @@ private fun Ctx.image(
     onlyKeys(img, setOf("src", "alt"), file, "$label.")
     val src = str(img, "src", file, prefix = "$label.")
     val alt = str(img, "alt", file, prefix = "$label.")
-    if (src == null || alt == null) return null
+    if (src == null || alt == null) {
+        return null
+    }
 
     val base = baseDir.normalize()
     val target = base.resolve(src).normalize()
@@ -215,7 +221,7 @@ private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {
     val t = parse(file) ?: return null
     val before = problems.size
 
-    onlyKeys(t, setOf("title", "label", "patch", "summary", "events"), file)
+    onlyKeys(t, setOf("title", "label", "patch", "summary", "events", "spoilers"), file)
     val title = str(t, "title", file)
     val label = str(t, "label", file, required = false)
     val patch = str(t, "patch", file, required = false)
@@ -226,20 +232,28 @@ private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {
 
     val urlBase = "content/$seasonId/${dir.name}"
     val events = mutableListOf<Map<String, Any?>>()
-    val arr: TomlArray? =
+    val spoilers = mutableListOf<Map<String, Any?>>()
+    val arrEvents: TomlArray? =
         try {
             t.getArray("events")
         } catch (_: RuntimeException) {
             problem(file, "'events' must be written as [[events]] tables")
             null
         }
+    val arrSpoilers: TomlArray? =
+        try {
+            t.getArray("spoilers")
+        } catch (_: RuntimeException) {
+            problem(file, "'events' must be written as [[spoilers]] tables")
+            null
+        }
 
-    if (arr != null) {
-        for (i in 0 until arr.size()) {
+    if (arrEvents != null) {
+        for (i in 0 until arrEvents.size()) {
             val where = "events[${i + 1}]"
             val ev =
                 try {
-                    arr.getTable(i)
+                    arrEvents.getTable(i)
                 } catch (_: RuntimeException) {
                     problem(file, "$where must be an [[events]] table")
                     continue
@@ -259,7 +273,35 @@ private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {
         }
     }
 
-    if (problems.size > before || title == null || summary == null) return null
+    if (arrSpoilers != null) {
+        for (i in 0 until arrSpoilers.size()) {
+            val where = "spoilers[${i + 1}]"
+            val ev =
+                try {
+                    arrSpoilers.getTable(i)
+                } catch (_: RuntimeException) {
+                    problem(file, "$where must be an [[spoilers]] table")
+                    continue
+                }
+            onlyKeys(ev, setOf("title", "text", "image"), file, "$where.")
+            val evTitle = str(ev, "title", file, prefix = "$where.")
+            val evText = str(ev, "text", file, prefix = "$where.")
+            val evImage = image(ev, "image", file, dir, urlBase, required = false, label = "$where.image")
+            if (evTitle != null && evText != null) {
+                spoilers +=
+                    buildMap {
+                        put("title", evTitle)
+                        put("text", evText)
+                        if (evImage != null) put("image", evImage)
+                    }
+            }
+        }
+    }
+
+    if (problems.size > before || title == null || summary == null) {
+        return null
+    }
+
     return buildMap {
         put("id", dir.name)
         put("title", title)
@@ -267,6 +309,7 @@ private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {
         if (patch != null) put("patch", patch)
         put("summary", paragraphs(summary))
         put("events", events)
+        put("spoilers", spoilers)
     }
 }
 
@@ -298,7 +341,7 @@ private fun Ctx.readSeason(dir: File): SeasonData? {
 
     val order = mutableListOf<String>()
     if (orderArr == null) {
-        problem(file, "'order' is required: a list of chapter folder names, e.g. order = [\"ch1\", \"ch2\"]")
+        problem(file, "'order' is required: a list of chapter folder names, e.g. order = [\"chapter-1\", \"chapter-2\"]")
     } else {
         for (i in 0 until orderArr.size()) {
             try {
@@ -329,13 +372,19 @@ private fun Ctx.readSeason(dir: File): SeasonData? {
     val chapters = linkedMapOf<String, Map<String, Any?>>()
     for (id in order) {
         val chapterDir = dir.resolve(id)
-        if (!chapterDir.isDirectory) continue
+        if (!chapterDir.isDirectory) {
+            continue
+        }
         checkName(chapterDir)
         val chapter = readChapter(dir.name, chapterDir)
-        if (chapter != null) chapters[id] = chapter
+        if (chapter != null) {
+            chapters[id] = chapter
+        }
     }
 
-    if (problems.size > before || number == null || title == null || cover == null) return null
+    if (problems.size > before || number == null || title == null || cover == null) {
+        return null
+    }
     val row =
         mapOf(
             "id" to dir.name,

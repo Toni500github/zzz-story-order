@@ -1,5 +1,4 @@
 number = 1 # used to sort seasons on the front page
 title = "Season 1"
 cover = { src = "cover.webp", alt = "Cover art for season 1" }
-
-order = ["ch0"]
+order = ["chapter-0"]

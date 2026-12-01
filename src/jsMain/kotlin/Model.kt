@@ -1,38 +1,39 @@
 // Data the pages need. Parsed by hand from the JSON that buildSrc/GenerateContent writes.
 
-class Picture(
+data class Picture(
     val src: String,
     val alt: String,
 )
 
 /** One row of the chapter list (comes from manifest.json). */
-class ChapterRef(
+data class ChapterRef(
     val id: String,
     val title: String,
     val label: String?,
     val patch: String?,
 )
 
-class Season(
+data class Season(
     val id: String,
     val title: String,
     val cover: Picture,
     val chapters: List<ChapterRef>,
 )
 
-class Event(
+data class Event(
     val title: String,
     val text: String,
     val picture: Picture?,
 )
 
 /** A full chapter (comes from content/<season>/<chapter>/index.json). */
-class Chapter(
+data class Chapter(
     val title: String,
     val label: String?,
     val patch: String?,
     val summary: List<String>,
     val events: List<Event>,
+    val spoilers: List<Event>,
 )
 
 private fun items(d: dynamic): List<dynamic> =
@@ -69,6 +70,15 @@ fun parseChapter(text: String): Chapter {
         summary = items(d["summary"]).map { it as String },
         events =
             items(d["events"]).map { e ->
+                val img = e["image"]
+                Event(
+                    title = e["title"] as String,
+                    text = e["text"] as String,
+                    picture = if (img == null) null else picture(img),
+                )
+            },
+        spoilers =
+            items(d["spoilers"]).map { e ->
                 val img = e["image"]
                 Event(
                     title = e["title"] as String,

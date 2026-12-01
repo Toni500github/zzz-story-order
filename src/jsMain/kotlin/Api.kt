@@ -6,7 +6,11 @@ fun fetchText(url: String, onOk: (String) -> Unit, onFail: (String) -> Unit) {
     xhr.open("GET", url)
     xhr.onload = { _ ->
         val status = xhr.status.toInt()
-        if (status in 200..299) onOk(xhr.responseText) else onFail("$url (HTTP $status)")
+        if (status in 200..299) {
+            onOk(xhr.responseText)
+        } else {
+            onFail("$url (HTTP $status)")
+        }
         null
     }
     xhr.onerror = { _ ->

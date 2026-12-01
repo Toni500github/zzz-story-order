@@ -1,4 +1,4 @@
 number = 2
 title = "Season 2"
 cover = { src = "cover.webp", alt = "Cover art for season 2" }
-order = ["ch0", "ch6"]
+order = ["chapter-0", "chapter-6"]

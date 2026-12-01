@@ -62,7 +62,9 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: var(--text-base) / 1.6 system-ui, sans-serif;
+  font:
+    var(--text-base) / 1.6 system-ui,
+    sans-serif;
   overflow-wrap: break-word;
 }
 
@@ -140,6 +142,37 @@ a:focus-visible {
   margin: var(--space-1) 0 0;
   color: var(--muted);
   font-size: var(--text-sm);
+}
+
+/* ---------- Markdown ---------- */
+.md {
+  text-wrap: pretty;
+}
+
+.md p {
+  margin: 0 0 0.75em;
+}
+
+.md code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: rgba(127, 127, 127, 0.2);
+}
+
+.md img {
+  max-width: 100%;
+  height: auto;
+}
+
+.md ul,
+.md ol {
+  padding-left: 1.5em;
+}
+
+.md blockquote {
+  margin: 0 0 0.75em;
+  padding-left: 1em;
+  border-left: 3px solid rgba(127, 127, 127, 0.4);
 }
 
 /* ---------- front page: season covers ---------- */
@@ -227,37 +260,42 @@ a:focus-visible {
   font-size: var(--text-sm);
 }
 
-.summary p,
-.event p {
-  max-width: var(--measure);
-  text-wrap: pretty;
+.with-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.heading-icon {
+  width: 1.6em;
+  height: 1.6em;
+  flex: none;
 }
 
 .summary p {
   margin: 0 0 1em;
 }
 
-.events h3 {
+.events h3,
+.spoilers h3 {
   margin: var(--space-5) 0 var(--space-3);
   font-size: var(--title-md);
 }
 
-.event {
+.events-item,
+.spoilers-item {
   margin: 0 0 var(--space-4);
   padding-left: var(--space-3);
   border-left: 3px solid var(--line);
 }
 
-.event h4 {
+.events-item h4,
+.spoilers-item h4 {
   margin: 0 0 var(--space-1);
   font-size: 1em;
 }
 
-.event p {
-  margin: 0 0 var(--space-2);
-}
-
-.event img {
+.events-item img,
+.spoilers-item img {
   display: block;
   border: 1px solid var(--line);
   border-radius: calc(var(--radius) * 0.7);
@@ -289,7 +327,9 @@ footer {
 .chapter-link,
 .back,
 .pager a {
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 @media (hover: hover) {
@@ -319,7 +359,8 @@ footer {
 
 /* ---------- small screens ---------- */
 @media (max-width: 30rem) {
-  .event {
+  .events-item,
+  .spoilers-item {
     padding-left: var(--space-2);
   }
 

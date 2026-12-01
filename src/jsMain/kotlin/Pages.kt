@@ -21,9 +21,13 @@ fun seasonPage(season: Season): HTMLElement {
     val list = el("ul", "chapters")
     for (c in season.chapters) {
         val row = link(hrefChapter(season.id, c.id), "chapter-link")
-        if (c.label != null) row.add(el("span", "chapter-label", c.label))
+        if (c.label != null) {
+            row.add(el("span", "chapter-label", c.label))
+        }
         row.add(el("span", "chapter-title", c.title))
-        if (c.patch != null) row.add(el("span", "patch", "Patch ${c.patch}"))
+        if (c.patch != null) {
+            row.add(el("span", "patch", "Patch ${c.patch}"))
+        }
         list.add(el("li").add(row))
     }
     return el("section").add(
@@ -39,21 +43,41 @@ fun chapterPage(season: Season, ref: ChapterRef, chapter: Chapter): HTMLElement 
     page.add(link(hrefSeason(season.id), "back", "← ${season.title}"))
 
     val meta = el("div", "meta")
-    if (chapter.label != null) meta.add(el("span", text = chapter.label))
-    if (chapter.patch != null) meta.add(el("span", text = "Patch ${chapter.patch}"))
+    if (chapter.label != null) {
+        meta.add(el("span", text = chapter.label))
+    }
+    if (chapter.patch != null) {
+        meta.add(el("span", text = "Patch ${chapter.patch}"))
+    }
     page.add(meta, el("h2", "page-title", chapter.title))
 
     val summary = el("div", "summary")
-    chapter.summary.forEach { summary.add(el("p", text = it)) }
+    chapter.summary.forEach { summary.add(markdown(it)) }
     page.add(summary)
+
+    if (chapter.spoilers.isNotEmpty()) {
+        val spoilers = el("section", "spoilers")
+        spoilers.add(heading("h3", "Spoilers", "img/mascot_spoilers_Soldier_11.png"))
+        for (e in chapter.spoilers) {
+            val item = el("div", "spoilers-item")
+            item.add(el("h4", text = e.title), markdown(e.text))
+            if (e.picture != null) {
+                item.add(img(e.picture))
+            }
+            spoilers.add(item)
+        }
+        page.add(spoilers)
+    }
 
     if (chapter.events.isNotEmpty()) {
         val events = el("section", "events")
         events.add(el("h3", text = "Events"))
         for (e in chapter.events) {
-            val item = el("div", "event")
-            item.add(el("h4", text = e.title), el("p", text = e.text))
-            if (e.picture != null) item.add(img(e.picture))
+            val item = el("div", "events-item")
+            item.add(el("h4", text = e.title), markdown(e.text))
+            if (e.picture != null) {
+                item.add(img(e.picture))
+            }
             events.add(item)
         }
         page.add(events)

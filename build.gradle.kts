@@ -37,6 +37,8 @@ kotlin {
             resources.srcDir(generateContent)
             dependencies {
                 implementation("org.jetbrains.kotlinx:kotlinx-browser:0.5.0")
+                implementation(npm("marked", "15.0.12"))
+                implementation(npm("dompurify", "3.2.6"))
             }
         }
     }
