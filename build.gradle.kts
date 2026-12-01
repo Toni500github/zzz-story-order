@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
+
 plugins {
     kotlin("multiplatform") version "2.4.20"
 }
@@ -19,7 +21,14 @@ val generateContent by tasks.registering(GenerateContent::class) {
 kotlin {
     jvmToolchain(17)
     js {
-        browser()
+        browser {
+            commonWebpackConfig {
+                devServer =
+                    (devServer ?: KotlinWebpackConfig.DevServer()).copy(
+                        open = false,
+                    )
+            }
+        }
         binaries.executable()
     }
     sourceSets {
