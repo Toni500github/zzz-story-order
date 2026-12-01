@@ -1,0 +1,15 @@
+title = "Season 2 opens"
+label = "Chapter 0"
+patch = "2.0"
+
+summary = """
+Commissioned by the mayor, the Phaethon siblings set out for Waifei Peninsula to investigate the anomalies within
+the Lemnian Hollow and a photograph bearing the image of Professor Carole. To facilitate their mission, they
+became registered disciples under High Preceptor Yixuan of Yunkui Summit, joining forces with her in the investigation.
+Little did they know, a dangerous storm was brewing, and the entangled relationships
+between Yunkui Summit, the Exaltists, local Porcelume enterprises, and the Defense Force were about to surface...
+"""
+
+[[events]]
+title = "First event"
+text = "Placeholder: say what happens, in one or two sentences."

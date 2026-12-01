@@ -1,0 +1,22 @@
+title = "To Be Fuel for the Night"
+label = "Chapter 6"
+patch = "2.6"
+
+summary = """
+After arriving at Waifei Peninsula, the Phaethon siblings gradually discover everything the Exaltists
+and Sarah are doing is aimed at awakening their revered "Creator" from the Hollow.
+To end the misfortune brought by the Qingming Sword and save the current Sword Keeper Ye Shunguang,
+her brother Ye Shiyuan resorts to using Sarah's power. To reclaim her brother, Ye Shunguang is forced
+to use the Qingming Sword. Though she maintains a facade of normalcy in front of others,
+she's actually suffering from the sword's backlash... As the crisis in the depths of the Hollow draws near,
+will the slumbering "Creator" truly awaken? Can Ye Shunguang and Yunkui Summit escape their tragic fate?
+"""
+
+[[events]]
+title = "Sword Seeker Chronicles"
+text = "Proxies can head to Suibian Temple in Failume Heights to join Ye Shunguang in the Qingming Realm in search of a way to overcome the Qingming Sword's side effects."
+image = { src = "img/Event_Sword_Seeker_Chronicles.webp", alt = "uh" }
+
+[[events]]
+title = "The Ravens and the Swordmaster"
+text = "place"
