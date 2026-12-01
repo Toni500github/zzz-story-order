@@ -9,8 +9,16 @@ import kotlinx.browser.window
 
 sealed interface Route {
     data object Home : Route
-    data class SeasonPage(val season: String) : Route
-    data class ChapterPage(val season: String, val chapter: String) : Route
+
+    data class SeasonPage(
+        val season: String,
+    ) : Route
+
+    data class ChapterPage(
+        val season: String,
+        val chapter: String,
+    ) : Route
+
     data object NotFound : Route
 }
 
@@ -27,5 +35,7 @@ fun parseRoute(hash: String): Route {
 fun currentRoute(): Route = parseRoute(window.location.hash)
 
 fun hrefHome() = "#/"
+
 fun hrefSeason(season: String) = "#/$season"
+
 fun hrefChapter(season: String, chapter: String) = "#/$season/$chapter"

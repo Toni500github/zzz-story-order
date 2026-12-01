@@ -23,16 +23,33 @@ private fun render() {
     val err = manifestError
     val all = seasons
     when {
-        err != null -> show(errorBox(err))
-        all == null -> show(statusBox("Loading..."))
-        else -> when (route) {
-            Route.Home -> show(homePage(all))
-            is Route.SeasonPage -> {
-                val season = all.find { it.id == route.season }
-                show(if (season == null) notFoundPage() else seasonPage(season))
+        err != null -> {
+            show(errorBox(err))
+        }
+
+        all == null -> {
+            show(statusBox("Loading..."))
+        }
+
+        else -> {
+            when (route) {
+                Route.Home -> {
+                    show(homePage(all))
+                }
+
+                is Route.SeasonPage -> {
+                    val season = all.find { it.id == route.season }
+                    show(if (season == null) notFoundPage() else seasonPage(season))
+                }
+
+                is Route.ChapterPage -> {
+                    renderChapter(all, route)
+                }
+
+                Route.NotFound -> {
+                    show(notFoundPage())
+                }
             }
-            is Route.ChapterPage -> renderChapter(all, route)
-            Route.NotFound -> show(notFoundPage())
         }
     }
 }
@@ -57,7 +74,12 @@ private fun renderChapter(all: List<Season>, route: Route.ChapterPage) {
     fetchText(
         url,
         onOk = { text ->
-            val parsed = try { parseChapter(text) } catch (_: Throwable) { null }
+            val parsed =
+                try {
+                    parseChapter(text)
+                } catch (_: Throwable) {
+                    null
+                }
             if (currentRoute() == route) { // ignore answers for a page we already left
                 if (parsed == null) {
                     show(errorBox("$url (invalid data)"))

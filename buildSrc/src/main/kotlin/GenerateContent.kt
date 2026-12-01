@@ -22,7 +22,6 @@ import java.io.File
  * If anything is wrong the build fails and lists every problem with file and key.
  */
 abstract class GenerateContent : DefaultTask() {
-
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val contentDir: DirectoryProperty
@@ -35,12 +34,18 @@ abstract class GenerateContent : DefaultTask() {
         val root = contentDir.get().asFile
         val ctx = Ctx(root)
 
-        val seasonDirs = root.listFiles()?.filter { it.isDirectory }?.sortedBy { it.name }.orEmpty()
+        val seasonDirs =
+            root
+                .listFiles()
+                ?.filter { it.isDirectory }
+                ?.sortedBy { it.name }
+                .orEmpty()
         if (seasonDirs.isEmpty()) ctx.problems += "content/: no season folders found"
-        val seasons = seasonDirs.mapNotNull { dir ->
-            ctx.checkName(dir)
-            ctx.readSeason(dir)
-        }
+        val seasons =
+            seasonDirs.mapNotNull { dir ->
+                ctx.checkName(dir)
+                ctx.readSeason(dir)
+            }
         seasons.groupBy { it.number }.filter { it.value.size > 1 }.keys.forEach {
             ctx.problems += "content/: more than one season uses number = $it"
         }
@@ -57,7 +62,8 @@ abstract class GenerateContent : DefaultTask() {
         out.mkdirs()
 
         // images and other non-TOML files inside season folders, copied as-is
-        root.walkTopDown()
+        root
+            .walkTopDown()
             .filter { it.isFile && it.extension != "toml" && it.parentFile != root }
             .forEach {
                 val dest = out.resolve(it.relativeTo(root).path)
@@ -82,7 +88,9 @@ private val NAME = Regex("[a-z0-9][a-z0-9-]*")
 private val PATCH = Regex("\\d+\\.\\d+")
 private val MANIFEST_CHAPTER_KEYS = setOf("id", "title", "label", "patch")
 
-private class Ctx(val root: File) {
+private class Ctx(
+    val root: File,
+) {
     val problems = mutableListOf<String>()
 
     fun problem(file: File, msg: String) {
@@ -130,12 +138,13 @@ private fun Ctx.str(
     required: Boolean = true,
     prefix: String = "",
 ): String? {
-    val v = try {
-        t.getString(key)
-    } catch (_: RuntimeException) {
-        problem(file, "'$prefix$key' must be a string")
-        return null
-    }
+    val v =
+        try {
+            t.getString(key)
+        } catch (_: RuntimeException) {
+            problem(file, "'$prefix$key' must be a string")
+            return null
+        }
 
     if (v == null) {
         if (required) problem(file, "missing required key '$prefix$key'")
@@ -159,12 +168,13 @@ private fun Ctx.image(
     required: Boolean,
     label: String = key,
 ): Map<String, Any?>? {
-    val img = try {
-        t.getTable(key)
-    } catch (_: RuntimeException) {
-        problem(file, "'$label' must look like { src = \"...\", alt = \"...\" }")
-        return null
-    }
+    val img =
+        try {
+            t.getTable(key)
+        } catch (_: RuntimeException) {
+            problem(file, "'$label' must look like { src = \"...\", alt = \"...\" }")
+            return null
+        }
 
     if (img == null) {
         if (required) problem(file, "missing required key '$label'")
@@ -194,7 +204,8 @@ private fun Ctx.image(
 }
 
 private fun paragraphs(s: String): List<String> =
-    s.trim()
+    s
+        .trim()
         .split(Regex("\\n\\s*\\n"))
         .map { p -> p.lines().joinToString(" ") { it.trim() }.trim() }
         .filter { it.isNotEmpty() }
@@ -215,32 +226,35 @@ private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {
 
     val urlBase = "content/$seasonId/${dir.name}"
     val events = mutableListOf<Map<String, Any?>>()
-    val arr: TomlArray? = try {
-        t.getArray("events")
-    } catch (_: RuntimeException) {
-        problem(file, "'events' must be written as [[events]] tables")
-        null
-    }
+    val arr: TomlArray? =
+        try {
+            t.getArray("events")
+        } catch (_: RuntimeException) {
+            problem(file, "'events' must be written as [[events]] tables")
+            null
+        }
 
     if (arr != null) {
         for (i in 0 until arr.size()) {
             val where = "events[${i + 1}]"
-            val ev = try {
-                arr.getTable(i)
-            } catch (_: RuntimeException) {
-                problem(file, "$where must be an [[events]] table")
-                continue
-            }
+            val ev =
+                try {
+                    arr.getTable(i)
+                } catch (_: RuntimeException) {
+                    problem(file, "$where must be an [[events]] table")
+                    continue
+                }
             onlyKeys(ev, setOf("title", "text", "image"), file, "$where.")
             val evTitle = str(ev, "title", file, prefix = "$where.")
             val evText = str(ev, "text", file, prefix = "$where.")
             val evImage = image(ev, "image", file, dir, urlBase, required = false, label = "$where.image")
             if (evTitle != null && evText != null) {
-                events += buildMap {
-                    put("title", evTitle)
-                    put("text", evText)
-                    if (evImage != null) put("image", evImage)
-                }
+                events +=
+                    buildMap {
+                        put("title", evTitle)
+                        put("text", evText)
+                        if (evImage != null) put("image", evImage)
+                    }
             }
         }
     }
@@ -268,23 +282,24 @@ private fun Ctx.readSeason(dir: File): SeasonData? {
 
     try {
         number = t.getLong("number")
-        if (number == null)
+        if (number == null) {
             problem(file, "missing required key 'number'")
+        }
     } catch (_: RuntimeException) {
         problem(file, "'number' must be an integer")
     }
 
-    val orderArr: TomlArray? = try {
-        t.getArray("order")
-    } catch (_: RuntimeException) {
-        null
-    }
+    val orderArr: TomlArray? =
+        try {
+            t.getArray("order")
+        } catch (_: RuntimeException) {
+            null
+        }
 
     val order = mutableListOf<String>()
     if (orderArr == null) {
         problem(file, "'order' is required: a list of chapter folder names, e.g. order = [\"ch1\", \"ch2\"]")
-    }
-    else {
+    } else {
         for (i in 0 until orderArr.size()) {
             try {
                 order += orderArr.getString(i)
@@ -294,7 +309,13 @@ private fun Ctx.readSeason(dir: File): SeasonData? {
         }
     }
 
-    val chapterDirs = dir.listFiles()?.filter { it.isDirectory }?.map { it.name }.orEmpty().toSet()
+    val chapterDirs =
+        dir
+            .listFiles()
+            ?.filter { it.isDirectory }
+            ?.map { it.name }
+            .orEmpty()
+            .toSet()
     order.groupBy { it }.filter { it.value.size > 1 }.keys.forEach {
         problem(file, "'$it' is listed twice in 'order'")
     }
@@ -315,13 +336,14 @@ private fun Ctx.readSeason(dir: File): SeasonData? {
     }
 
     if (problems.size > before || number == null || title == null || cover == null) return null
-    val row = mapOf(
-        "id" to dir.name,
-        "number" to number,
-        "title" to title,
-        "cover" to cover,
-        "chapters" to chapters.values.map { c -> c.filterKeys { it in MANIFEST_CHAPTER_KEYS } },
-    )
+    val row =
+        mapOf(
+            "id" to dir.name,
+            "number" to number,
+            "title" to title,
+            "cover" to cover,
+            "chapters" to chapters.values.map { c -> c.filterKeys { it in MANIFEST_CHAPTER_KEYS } },
+        )
     return SeasonData(number, row, chapters)
 }
 
