@@ -26,7 +26,7 @@ data class Event(
     val picture: Picture?,
 )
 
-/** A full chapter (comes from content/<season>/<chapter>/index.json). */
+/** A full chapter (comes from content/<season>/<chapter>/index.toml). */
 data class Chapter(
     val title: String,
     val label: String?,

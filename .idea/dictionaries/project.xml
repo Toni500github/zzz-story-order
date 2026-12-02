@@ -2,6 +2,10 @@
   <dictionary name="project">
     <words>
       <w>dompurify</w>
+      <w>hashchange</w>
+      <w>ktlint</w>
+      <w>noopener</w>
+      <w>noreferrer</w>
     </words>
   </dictionary>
 </component>
