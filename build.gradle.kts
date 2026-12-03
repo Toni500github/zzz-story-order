@@ -1,7 +1,7 @@
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
-    kotlin("multiplatform") version "2.4.20"
+    kotlin("multiplatform") version "2.4.21"
 }
 
 group = "io.github.toni500github"
@@ -36,7 +36,7 @@ kotlin {
             // The generated "content/" folder is served next to index.html
             resources.srcDir(generateContent)
             dependencies {
-                implementation("org.jetbrains.kotlinx:kotlinx-browser:0.5.0")
+                implementation("org.jetbrains.kotlinx:kotlinx-browser:0.6.1")
                 implementation(npm("marked", "18.4.0"))
                 implementation(npm("dompurify", "3.5.1"))
             }
