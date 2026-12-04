@@ -1,0 +1,15 @@
+site:
+  title: "ZZZ Story Order"
+  basePath: "zzz-story-order"
+
+server:
+  files:
+    dev:
+      contentRoot: "build/processedResources/js/main/public"
+      script: "build/kotlin-webpack/js/developmentExecutable/zzzstoryorder.js"
+      api: "build/libs/zzzstoryorder.jar"
+    prod:
+      script: "build/kotlin-webpack/js/productionExecutable/zzzstoryorder.js"
+      siteRoot: ".kobweb/site"
+
+  port: 8080

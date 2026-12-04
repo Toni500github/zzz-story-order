@@ -29,12 +29,18 @@ jobs:
         with:
           cache-provider: basic
 
-      - name: Build
-        run: ./gradlew jsBrowserDistribution
+      - name: Export static site
+        run: >
+          ./gradlew kobwebExport
+          -PkobwebReuseServer=false
+          -PkobwebEnv=DEV
+          -PkobwebRunLayout=FULLSTACK
+          -PkobwebBuildTarget=RELEASE
+          -PkobwebExportLayout=STATIC
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: build/dist/js/productionExecutable
+          path: site/.kobweb/site
 
   deploy:
     needs: build

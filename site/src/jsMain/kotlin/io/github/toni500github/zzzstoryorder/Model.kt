@@ -1,3 +1,5 @@
+package io.github.toni500github.zzzstoryorder
+
 // Data the pages need. Parsed by hand from the JSON that buildSrc/GenerateContent writes.
 
 data class Picture(
