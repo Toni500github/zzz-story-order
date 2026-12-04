@@ -1,8 +1,5 @@
 import java.io.File
 
-/** Keeps the published site small */
-internal const val MAX_IMAGE_BYTES = 1_000_000
-
 /**
  * Where a table's files live on disk, and the URL prefix they are served under.
  *

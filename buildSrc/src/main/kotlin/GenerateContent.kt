@@ -82,23 +82,6 @@ abstract class GenerateContent : DefaultTask() {
     }
 }
 
-private val NAME = Regex("[a-z0-9][a-z0-9-]*")
-private val PATCH = Regex("\\d+\\.\\d+")
-private val MANIFEST_CHAPTER_KEYS = setOf("id", "title", "label", "patch")
-private val PATCH_CHECK = matches(PATCH, "a quoted string like \"1.0\"")
-private val PATCH_FIELD = KindField("patch", Kinds.STRING, required = false, check = PATCH_CHECK)
-private val COMMON: List<Field> =
-    listOf(
-        KindField("title", Kinds.STRING),
-        KindField("text", Kinds.STRING),
-        ImageField("image"),
-    )
-private val TABLES =
-    listOf(
-        EventTable("events", COMMON + KindField("impact-main-story", Kinds.BOOL, required = false)),
-        EventTable("spoilers", COMMON + KindField("suggested-patch", Kinds.STRING, required = false, check = PATCH_CHECK)),
-    )
-
 private class SeasonData(
     val number: Long,
     val row: Map<String, Any?>,
@@ -108,7 +91,7 @@ private class SeasonData(
 // ---------- reading ----------
 
 private fun Ctx.checkName(dir: File) {
-    if (!NAME.matches(dir.name)) {
+    if (!VALID_NAME.matches(dir.name)) {
         problem(dir, "folder names may only use a-z, 0-9 and '-' (they appear in the URL)")
     }
 }
@@ -139,10 +122,10 @@ private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {
     val r = TomlReader(this, file, parse(file) ?: return null)
     val assets = AssetBase(dir, "content/$seasonId/${dir.name}")
 
-    r.onlyKeys(setOf("title", "label", "summary", PATCH_FIELD.key) + TABLES.map { it.name })
+    r.onlyKeys(setOf("title", "label", "summary", "patch") + TABLES.map { it.name })
     val title = r.str("title")
     val label = r.str("label", required = false)
-    val patch = PATCH_FIELD.read(r, assets) as String?
+    val patch = r.str("patch")
     val summary = r.str("summary")
 
     val tables = TABLES.associate { it.name to it.read(r, assets) }
@@ -155,7 +138,7 @@ private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {
         put("id", dir.name)
         put("title", title)
         if (label != null) put("label", label)
-        if (patch != null) put("patch", patch)
+        put("patch", patch)
         put("summary", paragraphs(summary))
         putAll(tables)
     }

@@ -13,6 +13,12 @@ data class ChapterRef(
     val patch: String?,
 )
 
+data class Link(
+    val label: String,
+    val url: String,
+    val icon: String? = null,
+)
+
 data class Season(
     val id: String,
     val title: String,
@@ -20,20 +26,63 @@ data class Season(
     val chapters: List<ChapterRef>,
 )
 
-data class Event(
+/** One item in any section. Everything except the title is optional. */
+data class Entry(
     val title: String,
-    val text: String,
+    val text: String?,
     val picture: Picture?,
+    val agent: String?,
+    val links: List<Link>,
 )
 
-/** A full chapter (comes from content/<season>/<chapter>/index.toml). */
+class SectionSpec(
+    val key: String,
+    val heading: String,
+    val mascot: String? = null,
+)
+
+class LinkSource(
+    val key: String, // TOML key
+    val label: String,
+    val icon: String, // path under resources, same style as the other img/ paths
+    val url: (String) -> String,
+)
+
+/** Order here is the order on the page. Adding a TOML table type = one line. */
+val SECTIONS =
+    listOf(
+        SectionSpec("spoilers", "Spoilers", "img/stickers/spoilers.png"),
+        SectionSpec("events", "Events"),
+        SectionSpec("agents-story", "Agents' Story", "img/stickers/agents_story.webp"),
+    )
+
+val LINK_SOURCES =
+    listOf(
+        LinkSource(
+            key = "game8-id",
+            label = "Game8",
+            icon = "img/icons/game8_co.png",
+            url = { "https://game8.co/games/Zenless-Zone-Zero/archives/$it" },
+        ),
+        LinkSource(
+            key = "fandom-wiki",
+            label = "Fandom",
+            icon = "img/icons/fandom_com.png",
+            url = { "https://zenless-zone-zero.fandom.com/wiki/$it" },
+        ),
+    )
+
+data class Section(
+    val spec: SectionSpec,
+    val entries: List<Entry>,
+)
+
 data class Chapter(
     val title: String,
     val label: String?,
     val patch: String?,
     val summary: List<String>,
-    val events: List<Event>,
-    val spoilers: List<Event>,
+    val sections: List<Section>,
 )
 
 private fun items(d: dynamic): List<dynamic> =
@@ -61,6 +110,21 @@ fun parseManifest(text: String): List<Season> {
     }
 }
 
+fun parseEntry(e: dynamic): Entry {
+    val links =
+        LINK_SOURCES.mapNotNull { src ->
+            (e[src.key] as? String)?.let { Link(src.label, src.url(it), src.icon) }
+        }
+    val img = e["image"]
+    return Entry(
+        title = e["title"] as String,
+        text = e["text"] as? String,
+        picture = if (img == null) null else picture(img),
+        agent = e["agent"] as? String,
+        links = links,
+    )
+}
+
 fun parseChapter(text: String): Chapter {
     val d: dynamic = JSON.parse(text)
     return Chapter(
@@ -68,23 +132,9 @@ fun parseChapter(text: String): Chapter {
         label = d["label"] as? String,
         patch = d["patch"] as? String,
         summary = items(d["summary"]).map { it as String },
-        events =
-            items(d["events"]).map { e ->
-                val img = e["image"]
-                Event(
-                    title = e["title"] as String,
-                    text = e["text"] as String,
-                    picture = if (img == null) null else picture(img),
-                )
-            },
-        spoilers =
-            items(d["spoilers"]).map { e ->
-                val img = e["image"]
-                Event(
-                    title = e["title"] as String,
-                    text = e["text"] as String,
-                    picture = if (img == null) null else picture(img),
-                )
-            },
+        sections =
+            SECTIONS
+                .map { spec -> Section(spec, items(d[spec.key]).map { parseEntry(it) }) }
+                .filter { it.entries.isNotEmpty() },
     )
 }

@@ -1,0 +1,17 @@
+title = "Among the Forgotten Ruins"
+label = "Chapter 6"
+patch = "1.6"
+
+summary = """
+First paragraph of the chapter summary. Replace this with the real recap.
+
+Leave a blank line between paragraphs. Line breaks inside a paragraph are fine
+and get joined back into one paragraph.
+"""
+
+[[agents-story]]
+title = "Out of Sight"
+agent = "Trigger"
+game8-id = "504232"
+fandom-wiki = "Out_of_Sight"
+image = { src = "img/Chapter_Trigger_1_Tape_Cover_Front.webp", alt = "Out of sight cover art" }

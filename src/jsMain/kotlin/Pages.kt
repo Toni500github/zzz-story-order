@@ -5,6 +5,50 @@ import org.w3c.dom.HTMLElement
 
 const val SITE = "ZZZ Story Order"
 
+private fun entryView(spec: SectionSpec, e: Entry): HTMLElement {
+    val item = el("div", "${spec.key}-item")
+    item.add(el("h4", text = e.title))
+    if (e.agent != null) {
+        val agent = el("p", "agent")
+        agent.add(
+            img(Picture("img/agents-mini-icons/${e.agent}.png", ""), "agent-icon"),
+            el("span", text = e.agent),
+        )
+        item.add(agent)
+    }
+    if (e.text != null) item.add(markdown(e.text))
+    if (e.links.isNotEmpty()) {
+        val row = el("p", "links")
+        for (l in e.links) {
+            val a = link(l.url, "ext-link")
+            a.setAttribute("target", "_blank")
+            a.setAttribute("rel", "noopener")
+            if (l.icon != null) {
+                a.add(img(Picture(l.icon, ""), "link-icon"))
+            }
+            a.add(el("span", text = l.label))
+            row.add(a)
+        }
+        item.add(row)
+    }
+    if (e.picture != null) item.add(img(e.picture))
+    return item
+}
+
+private fun sectionView(section: Section): HTMLElement {
+    val spec = section.spec
+    val box = el("section", spec.key)
+    box.add(
+        if (spec.mascot != null) {
+            heading("h3", spec.heading, spec.mascot)
+        } else {
+            el("h3", text = spec.heading)
+        },
+    )
+    section.entries.forEach { box.add(entryView(spec, it)) }
+    return box
+}
+
 fun homePage(seasons: List<Season>): HTMLElement {
     document.title = SITE
     val box = el("section", "seasons")
@@ -55,33 +99,7 @@ fun chapterPage(season: Season, ref: ChapterRef, chapter: Chapter): HTMLElement 
     chapter.summary.forEach { summary.add(markdown(it)) }
     page.add(summary)
 
-    if (chapter.spoilers.isNotEmpty()) {
-        val spoilers = el("section", "spoilers")
-        spoilers.add(heading("h3", "Spoilers", "img/mascot_spoilers_Soldier_11.png"))
-        for (e in chapter.spoilers) {
-            val item = el("div", "spoilers-item")
-            item.add(el("h4", text = e.title), markdown(e.text))
-            if (e.picture != null) {
-                item.add(img(e.picture))
-            }
-            spoilers.add(item)
-        }
-        page.add(spoilers)
-    }
-
-    if (chapter.events.isNotEmpty()) {
-        val events = el("section", "events")
-        events.add(el("h3", text = "Events"))
-        for (e in chapter.events) {
-            val item = el("div", "events-item")
-            item.add(el("h4", text = e.title), markdown(e.text))
-            if (e.picture != null) {
-                item.add(img(e.picture))
-            }
-            events.add(item)
-        }
-        page.add(events)
-    }
+    chapter.sections.forEach { page.add(sectionView(it)) }
 
     val i = season.chapters.indexOfFirst { it.id == ref.id }
     val prev = season.chapters.getOrNull(i - 1)
