@@ -13,9 +13,9 @@ import org.jetbrains.compose.web.dom.Div
 import org.jetbrains.compose.web.dom.H3
 import org.jetbrains.compose.web.dom.H4
 import org.jetbrains.compose.web.dom.P
-import org.jetbrains.compose.web.dom.Section as SectionTag
 import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
+import org.jetbrains.compose.web.dom.Section as SectionTag
 
 @Composable
 private fun EntryView(spec: SectionSpec, e: Entry) {
@@ -24,7 +24,7 @@ private fun EntryView(spec: SectionSpec, e: Entry) {
         e.agent?.let { agent ->
             P({ classes("agent") }) {
                 Image(
-                    asset("img/agents-mini-icons/$agent.png"),
+                    asset("img/agents-mini-icons/$agent.webp"),
                     "",
                     Modifier.classNames("agent-icon").lazyLoading(),
                 )

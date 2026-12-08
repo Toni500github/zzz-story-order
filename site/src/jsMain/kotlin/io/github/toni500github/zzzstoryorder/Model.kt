@@ -53,7 +53,7 @@ class LinkSource(
 /** Order here is the order on the page. Adding a TOML table type = one line. */
 val SECTIONS =
     listOf(
-        SectionSpec("spoilers", "Spoilers", "img/stickers/spoilers.png"),
+        SectionSpec("spoilers", "Spoilers", "img/stickers/spoilers.webp"),
         SectionSpec("events", "Events"),
         SectionSpec("agents-story", "Agents' Story", "img/stickers/agents_story.webp"),
     )
@@ -63,13 +63,13 @@ val LINK_SOURCES =
         LinkSource(
             key = "game8-id",
             label = "Game8",
-            icon = "img/icons/game8_co.png",
+            icon = "img/icons/game8_co.webp",
             url = { "https://game8.co/games/Zenless-Zone-Zero/archives/$it" },
         ),
         LinkSource(
             key = "fandom-wiki",
             label = "Fandom",
-            icon = "img/icons/fandom_com.png",
+            icon = "img/icons/fandom_com.webp",
             url = { "https://zenless-zone-zero.fandom.com/wiki/$it" },
         ),
     )
