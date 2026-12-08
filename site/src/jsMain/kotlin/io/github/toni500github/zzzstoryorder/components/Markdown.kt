@@ -2,6 +2,8 @@ package io.github.toni500github.zzzstoryorder.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import com.varabyte.kobweb.navigation.BasePath
+import io.github.toni500github.zzzstoryorder.asset
 import org.jetbrains.compose.web.dom.Div
 
 @JsModule("marked")
@@ -20,6 +22,10 @@ external object DOMPurify {
 
 private var purifyReady = false
 
+private fun isExternal(src: String): Boolean =
+    src.startsWith("http://") || src.startsWith("https://") || src.startsWith("//") ||
+        src.startsWith("data:") || src.startsWith("/")
+
 private fun setupPurify() {
     if (purifyReady) {
         return
@@ -33,6 +39,10 @@ private fun setupPurify() {
         }
         if (node.tagName == "IMG") {
             node.setAttribute("loading", "lazy")
+            val src = node.getAttribute("src") as? String
+            if (src != null && !isExternal(src)) {
+                node.setAttribute("src", BasePath.prependTo(asset(src)))
+            }
         }
     }
 }

@@ -90,11 +90,33 @@ private class SeasonData(
 
 // ---------- reading ----------
 
+private val MD_IMAGE = Regex("""(!\[[^]]*]\()(?!https?://|/|data:)([^)\s]+)""")
+
 private fun Ctx.checkName(dir: File) {
     if (!VALID_NAME.matches(dir.name)) {
         problem(dir, "folder names may only use a-z, 0-9 and '-' (they appear in the URL)")
     }
 }
+
+private fun Ctx.rewriteImages(md: String, base: AssetBase): String =
+    MD_IMAGE.replace(md) { m ->
+        val rel = m.groupValues[2].removePrefix("./")
+        val dir = base.dir.normalize()
+        val target = dir.resolve(rel).normalize()
+        val index = base.dir.resolve("index.toml")
+        when {
+            !target.startsWith(dir) -> problem(index, "image '$rel' must stay inside its folder")
+            !target.isFile -> problem(index, "image '$rel' does not exist")
+            !rel.endsWith(".webp") -> problem(index, "image '$rel' must be .webp")
+        }
+        "${m.groupValues[1]}${base.urlBase}/$rel"
+    }
+
+private fun Ctx.rewriteTexts(rows: List<Map<String, Any?>>, assets: AssetBase): List<Map<String, Any?>> =
+    rows.map { row ->
+        val text = row["text"] as? String
+        if (text == null) row else row + ("text" to rewriteImages(text, assets))
+    }
 
 private fun Ctx.parse(file: File): TomlTable? {
     if (!file.isFile) {
@@ -128,7 +150,7 @@ private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {
     val patch = r.str("patch")
     val summary = r.str("summary")
 
-    val tables = TABLES.associate { it.name to it.read(r, assets) }
+    val tables = TABLES.associate { it.name to rewriteTexts(it.read(r, assets), assets) }
 
     if (problems.size > before || title == null || summary == null) {
         return null
@@ -139,7 +161,7 @@ private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {
         put("title", title)
         if (label != null) put("label", label)
         put("patch", patch)
-        put("summary", paragraphs(summary))
+        put("summary", paragraphs(rewriteImages(summary, assets)))
         putAll(tables)
     }
 }
