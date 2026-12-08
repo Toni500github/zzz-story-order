@@ -1,7 +1,6 @@
 package io.github.toni500github.zzzstoryorder.pages
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.classNames
 import com.varabyte.kobweb.core.Page
@@ -15,9 +14,7 @@ import io.github.toni500github.zzzstoryorder.components.PageTitle
 import io.github.toni500github.zzzstoryorder.components.SiteLayout
 import org.jetbrains.compose.web.dom.H1
 import org.jetbrains.compose.web.dom.H2
-import org.jetbrains.compose.web.dom.Header
 import org.jetbrains.compose.web.dom.Li
-import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 import org.jetbrains.compose.web.dom.Ul
@@ -27,8 +24,8 @@ import org.jetbrains.compose.web.dom.Section as SectionTag
 @Page("/{season}")
 @Composable
 fun SeasonRoute() {
-    val id = rememberPageContext().route.dynamicParams["season"]
-    val season = id?.let { Content.season(it) }
+    val id = rememberPageContext().route.dynamicParams.getValue("season")
+    val season = id.let { Content.season(it) }
     SiteLayout {
         if (season == null) NotFound() else SeasonView(season)
     }
