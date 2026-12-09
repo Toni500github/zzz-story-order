@@ -159,6 +159,14 @@ a:focus-visible {
   height: 16px;
 }
 
+img.zoomable { cursor: zoom-in; }
+  #lightbox {
+    position: fixed; inset: 0; z-index: 1000;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0, 0, 0, 0.85); cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 95vw; max-height: 95vh; }
 /* ---------- Markdown ---------- */
 .md {
   text-wrap: pretty;
@@ -188,6 +196,41 @@ a:focus-visible {
   margin: 0 0 0.75em;
   padding-left: 1em;
   border-left: 3px solid rgba(127, 127, 127, 0.4);
+}
+
+.md .markdown-alert {
+  padding: 0.5rem 1rem;
+  border-left: 4px solid var(--c, #888);
+  margin: 1rem 0;
+}
+.md .markdown-alert-note {
+  --c: #4493f8;
+}
+.md .markdown-alert-warning {
+  --c: #d29922;
+}
+.md .markdown-alert-tip {
+  --c: #238636;
+}
+.md .markdown-alert-important {
+  --c: #8957e5;
+}
+.md .markdown-alert-caution {
+  --c: #da3633;
+}
+.md .markdown-alert-title {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.md .markdown-alert-note,
+.md .markdown-alert-warning,
+.md .markdown-alert-tip,
+.md .markdown-alert-caution,
+.md .markdown-alert-important .markdown-alert-title svg {
+  fill: var(--c);
 }
 
 /* ---------- front page: season covers ---------- */

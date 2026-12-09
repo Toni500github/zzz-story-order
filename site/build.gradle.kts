@@ -117,6 +117,7 @@ kotlin {
             dependencies {
                 implementation(npm("marked", "18.4.0"))
                 implementation(npm("dompurify", "3.5.1"))
+                implementation(npm("marked-alert", "2.1.2"))
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.html.core)
                 implementation(libs.kobweb.core)

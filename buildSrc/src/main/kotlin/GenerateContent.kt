@@ -91,6 +91,11 @@ private class SeasonData(
 // ---------- reading ----------
 
 private val MD_IMAGE = Regex("""(!\[[^]]*]\()(?!https?://|/|data:)([^)\s]+)""")
+private val HTML_IMAGE =
+    Regex(
+        """(<img\b[^>]*?(?<![\w-])src\s*=\s*["'])(?!https?://|/|data:)([^"']+)""",
+        RegexOption.IGNORE_CASE,
+    )
 
 private fun Ctx.checkName(dir: File) {
     if (!VALID_NAME.matches(dir.name)) {
@@ -98,8 +103,8 @@ private fun Ctx.checkName(dir: File) {
     }
 }
 
-private fun Ctx.rewriteImages(md: String, base: AssetBase): String =
-    MD_IMAGE.replace(md) { m ->
+private fun Ctx.rewriteImages(md: String, base: AssetBase): String {
+    fun fix(m: MatchResult): String {
         val rel = m.groupValues[2].removePrefix("./")
         val dir = base.dir.normalize()
         val target = dir.resolve(rel).normalize()
@@ -109,8 +114,10 @@ private fun Ctx.rewriteImages(md: String, base: AssetBase): String =
             !target.isFile -> problem(index, "image '$rel' does not exist")
             !rel.endsWith(".webp") -> problem(index, "image '$rel' must be .webp")
         }
-        "${m.groupValues[1]}${base.urlBase}/$rel"
+        return "${m.groupValues[1]}${base.urlBase}/$rel"
     }
+    return HTML_IMAGE.replace(MD_IMAGE.replace(md) { fix(it) }) { fix(it) }
+}
 
 private fun Ctx.rewriteTexts(rows: List<Map<String, Any?>>, assets: AssetBase): List<Map<String, Any?>> =
     rows.map { row ->
@@ -135,7 +142,7 @@ private fun paragraphs(s: String): List<String> =
     s
         .trim()
         .split(Regex("\\n\\s*\\n"))
-        .map { p -> p.lines().joinToString(" ") { it.trim() }.trim() }
+        .map { p -> p.lines().joinToString("\n") { it.trimEnd() }.trim() }
         .filter { it.isNotEmpty() }
 
 private fun Ctx.readChapter(seasonId: String, dir: File): Map<String, Any?>? {

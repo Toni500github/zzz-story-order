@@ -3,16 +3,65 @@ label = "Chapter 0"
 patch = "1.0"
 
 summary = """
-Welcome to New Eridu! Lord Phaeton.
+**Welcome to New Eridu, Lord Phaeton!**
 
-This is where you'll start learning the basics of the game. ZZZ **loves** to explain things backwards:
-You first get a teaser of the plotwist and slowly start putting the pieces togheter to realize the plotwist.
-And because ZZZ is a live-service gacha game, the events and stuff of future patches gets put into the game for anyone, even if the player is literally in 1.0;
-and so this is why some players are going to get confused in the story.
-This is why this guide exists. To fix and guide the player gradually lore-wise.
+This is where you'll start learning the basics of the game. ZZZ **loves** to explain things backwards: you first get a teaser of the plot twist, then slowly put the pieces together until you understand it.
+And because ZZZ is a live-service gacha game, events and story elements from future patches are added to the game for everyone, even for players who are still in 1.0. This is why some players end up confused by the story, and what this guide wants to fix.
 
-## Guideness
+---
 
-After compleating the tutorials and start playing as a proxy, you're going to unlock in the menu new accessories:
-![img](img/menu.webp)
+## Guidance
+> [!NOTE]
+Read this section after you have rescued Billy and Anby.
+
+### New menu items
+After completing the tutorials and starting to play as a Proxy, you'll unlock new items in the menu:
+
+![The main menu with the newly unlocked items](img/menu.webp)
+
+### Mail and rewards
+Unlocking the mail also gets you a message with some newcomer rewards. In it, you'll unlock a new agent, **Corin Wickes**. If you're wondering whether she appears in the story: yes, she does, starting in the next chapter, *Chapter 1: Cat's Lost & Found*.
+
+> [!TIP]
+click every item to see what it is and what it's used for.
+
+![The mail with the newcomer rewards](img/mail_rewards.webp)
+
+### Signal Search
+
+Along side mail, you'll soon unlock the infamous signal search. When you gonna open the page for first time, you'll see Agents that you did not meet yet (same case as with Corin in the mail rewards).
+Here's the list of the Agents listed:
+- Grace Howard
+- Alexandrina Sebastiane (aka. Rina)
+- Koleda Belobog
+- Nekomiya Mana
+- Soldier 11 (or Harin)
+- Lycaon Von
+
+![Signal search agents](img/signal_search.webp)
+
+### Interknot
+When you're told to go to sleep, you'll start doomscrolling on Interknot. But there's a catch: some posts were made for future chapters, especially in Season 2, so you may run into posts that confuse you or, even worse, spoil the story.
+Below is a list of Interknot posts you can safely view, no matter which patch you're currently on. Including the Inter-Knot team posts.
+
+<p align="center">
+  <img class="zoomable" src="img/allowed_posts_1.webp" alt="Allowed Interknot posts" width="580" height="303">
+</p>
+<p align="center">
+  <img class="zoomable" src="img/allowed_posts_2.webp" alt="Allowed Interknot posts" width="346" height="250">
+  <img class="zoomable" src="img/allowed_posts_3.webp" alt="Allowed Interknot posts" width="228" height="250">
+</p>
+<p align="center">
+  <img class="zoomable" src="img/allowed_posts_4.webp" alt="Allowed Interknot posts" width="293" height="250">
+  <img class="zoomable" src="img/allowed_posts_5.webp" alt="Allowed Interknot posts" width="274" height="250">
+</p>
+
+---
+
+## Story-wise
+After Nicole commissioned you to rescue Billy and Anby, and after you saw the eyes effects in the Proxy with the HDD system, you're gonna wonder what they are. Billy too seems curios about them:
+
+> Speaking of which, I've always wanted to ask you about that device in your store, you know, the one that lets you sync with Bangboo and communicate in real-time within a Hollow! That's some serious tech! Even Public Security and the Hollow Investigative Association can't do it!
+
+As mentioned before, ZZZ **loves** to explain things backwards, so you won't learn what those eye effects truly are until Season 2.
 """
